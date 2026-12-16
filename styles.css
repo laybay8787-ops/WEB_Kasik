@@ -29,6 +29,11 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 html,
 body {
   margin: 0;
@@ -39,6 +44,22 @@ body {
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   line-height: 1.45;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+img,
+canvas,
+svg {
+  max-width: 100%;
 }
 
 .mono {
@@ -102,6 +123,7 @@ body {
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -965,11 +987,17 @@ body {
 }
 
 .roulette-table {
-  display: grid;
-  gap: 6px;
   margin-bottom: 18px;
   overflow-x: auto;
-  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  overscroll-behavior-x: contain;
+}
+
+.roulette-table-inner {
+  display: grid;
+  gap: 6px;
+  min-width: 595px;
 }
 
 .r-grid-main {
@@ -1467,22 +1495,448 @@ input[type="range"] {
   }
 }
 
-@media (max-width: 680px) {
+/* Tablet & mobile header: brand + controls on row 1, scrollable nav on row 2 */
+@media (max-width: 900px) {
   .topbar {
-    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand controls"
+      "nav nav";
+    align-items: center;
+    gap: 8px 10px;
+    padding: 8px 14px;
+    padding-top: max(8px, env(safe-area-inset-top));
   }
+
+  .topbar-left {
+    display: contents;
+  }
+
+  .brand {
+    grid-area: brand;
+    min-width: 0;
+    padding: 2px;
+  }
+
+  .topbar-right {
+    grid-area: controls;
+    gap: 6px;
+  }
+
+  .nav-tabs {
+    grid-area: nav;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    margin: 0 -4px;
+    padding: 2px 4px 4px;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 680px) {
   .main-content {
+    padding: 12px;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .panel {
     padding: 14px;
+    border-radius: 14px;
   }
-  .slot-cell {
-    height: 70px;
-    font-size: 1.65rem;
+
+  .game-layout {
+    gap: 14px;
   }
-  .mines-grid {
-    grid-template-columns: repeat(5, 1fr);
+
+  .hero-card {
+    padding: 18px 16px;
+    gap: 16px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+  }
+
+  .hero-actions {
+    gap: 8px;
+  }
+
+  .hero-actions .btn {
     width: 100%;
   }
+
+  .hero-stats {
+    gap: 8px;
+  }
+
+  .stat-tile {
+    padding: 11px 12px;
+  }
+
+  .stat-tile strong {
+    font-size: 1.05rem;
+  }
+
+  .section-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .section-head h2 {
+    font-size: 1.1rem;
+  }
+
+  .games-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .table-panel {
+    padding: 4px 10px;
+  }
+
+  .history-table {
+    min-width: 520px;
+  }
+
+  .stage-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stage-header h2 {
+    font-size: 1.15rem;
+  }
+
+  .bet-input-row {
+    flex-wrap: wrap;
+  }
+
+  .bet-input-row input {
+    min-width: 84px;
+    font-size: 16px;
+    padding: 8px 10px;
+  }
+
+  .chip-btn {
+    padding: 8px 10px;
+  }
+
+  .preset-row {
+    gap: 5px;
+  }
+
+  .info-row {
+    font-size: 0.85rem;
+  }
+
+  /* Slots */
+  .slots-machine {
+    padding: 10px;
+    margin-bottom: 14px;
+  }
+
+  .slots-reels {
+    gap: 6px;
+  }
+
+  .slot-col {
+    gap: 6px;
+  }
+
+  .slot-cell {
+    height: clamp(54px, 16vw, 70px);
+    font-size: clamp(1.3rem, 6.5vw, 1.65rem);
+    border-radius: 9px;
+  }
+
+  .slots-controls-bar {
+    gap: 12px;
+  }
+
+  .slots-controls-bar .bet-group {
+    width: 100%;
+  }
+
+  .slots-action-btns {
+    width: 100%;
+  }
+
+  .slots-action-btns .btn {
+    flex: 1 1 auto;
+  }
+
+  #slots-spin-btn {
+    flex-basis: 100%;
+  }
+
+  /* Roulette */
+  .casino-chip {
+    width: 40px;
+    height: 40px;
+    font-size: 0.72rem;
+  }
+
+  .roulette-top-controls {
+    gap: 10px;
+  }
+
+  .roulette-table {
+    margin-left: -4px;
+    margin-right: -4px;
+    padding: 0 4px 6px;
+  }
+
+  .roulette-table-inner {
+    min-width: 460px;
+    gap: 4px;
+  }
+
+  .r-grid-main {
+    grid-template-columns: 36px repeat(12, minmax(28px, 1fr)) 36px;
+    grid-template-rows: repeat(3, 40px);
+    gap: 4px;
+  }
+
+  .r-cell {
+    font-size: 0.76rem;
+    border-radius: 6px;
+  }
+
+  .r-grid-dozens,
+  .r-grid-even {
+    gap: 4px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .r-grid-dozens .r-cell,
+  .r-grid-even .r-cell {
+    height: 36px;
+    font-size: 0.72rem;
+  }
+
+  .roulette-actions {
+    justify-content: stretch;
+    gap: 8px;
+  }
+
+  .roulette-actions .btn {
+    flex: 1 1 40%;
+  }
+
+  .roulette-actions .btn-primary {
+    flex-basis: 100%;
+  }
+
+  #roulette-canvas {
+    width: 100%;
+  }
+
+  /* Blackjack */
+  .bj-table {
+    padding: 14px 12px;
+  }
+
+  .bj-hand-zone {
+    min-height: 0;
+  }
+
+  .cards-row {
+    gap: 8px;
+    min-height: 86px;
+  }
+
+  .playing-card {
+    width: 58px;
+    height: 84px;
+    padding: 6px;
+    border-radius: 8px;
+  }
+
+  .card-corner {
+    font-size: 0.78rem;
+  }
+
+  .card-center {
+    font-size: 1.3rem;
+  }
+
+  .bj-divider {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  .status-pill {
+    font-size: 0.78rem;
+    padding: 6px 10px;
+  }
+
+  .bj-controls {
+    gap: 12px;
+  }
+
+  .bj-controls .bet-group {
+    width: 100%;
+  }
+
+  .bj-action-btns {
+    width: 100%;
+  }
+
+  .bj-action-btns .btn {
+    flex: 1 1 auto;
+  }
+
+  /* Crash */
+  #crash-mult-value {
+    font-size: clamp(2rem, 11vw, 3.2rem);
+  }
+
+  /* Mines */
+  .mines-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .mine-tile {
+    border-radius: 9px;
+    font-size: clamp(1.1rem, 5vw, 1.6rem);
+  }
+
+  /* Modals & toasts */
+  .modal {
+    padding: 10px;
+  }
+
+  .modal-card {
+    padding: 16px;
+    max-height: 90vh;
+    max-height: 90dvh;
+  }
+
   .cashier-grid {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #stats-modal-content {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #stats-modal-content .history-table {
+    min-width: 520px;
+  }
+
+  .toast-container {
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    align-items: center;
+  }
+
+  .toast {
+    max-width: 100%;
+    text-align: center;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .topbar {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-text strong {
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .topbar-right {
+    gap: 5px;
+  }
+
+  .balance-pill {
+    padding: 4px 4px 4px 9px;
+    gap: 4px;
+  }
+
+  .chip-dot {
+    font-size: 0.8rem;
+  }
+
+  #balance-value {
+    font-size: 0.86rem;
+  }
+
+  .currency-tag {
+    display: none;
+  }
+
+  .btn-refill {
+    width: 25px;
+    height: 25px;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .roulette-actions .btn,
+  .slots-action-btns .btn,
+  .bj-action-btns .btn {
+    font-size: 0.84rem;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .brand-text strong {
+    font-size: 0.82rem;
+  }
+
+  .brand-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  #balance-value {
+    font-size: 0.82rem;
   }
 }

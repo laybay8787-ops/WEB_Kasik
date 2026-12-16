@@ -87,7 +87,8 @@
       }
 
       function buildTable() {
-        var html = '<div class="r-grid-main">';
+        var html = '<div class="roulette-table-inner">';
+        html += '<div class="r-grid-main">';
         html += '<button class="r-cell r-zero" data-bet="num:0" style="grid-column:1;grid-row:1/4">0</button>';
 
         // 3 rows: top=3,6..36; mid=2,5..35; bot=1,4..34
@@ -116,6 +117,7 @@
         html += '<button class="r-cell black" data-bet="black">Чёрн.</button>';
         html += '<button class="r-cell outside" data-bet="odd">Нечёт</button>';
         html += '<button class="r-cell outside" data-bet="high">19–36</button>';
+        html += '</div>';
         html += '</div>';
 
         tableEl.innerHTML = html;

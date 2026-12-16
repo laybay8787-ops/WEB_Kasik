@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON KASIK — Offline Cyber Casino</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="brand" data-nav="lobby" title="В лобби">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+              <polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" stroke="url(#brandGrad)" stroke-width="2.2" fill="rgba(0,240,255,0.08)"/>
+              <polygon points="16,7 23,16 16,25 9,16" fill="url(#brandGrad)"/>
+              <defs>
+                <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00f0ff"/>
+                  <stop offset="50%" stop-color="#a855f7"/>
+                  <stop offset="100%" stop-color="#ec4899"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>NEON KASIK</strong>
+            <small>OFFLINE DEMO</small>
+          </span>
+        </button>
+
+        <nav class="nav-tabs" aria-label="Игры">
+          <button class="nav-tab active" data-nav="lobby">Лобби</button>
+          <button class="nav-tab" data-nav="slots">Слоты</button>
+          <button class="nav-tab" data-nav="roulette">Рулетка</button>
+          <button class="nav-tab" data-nav="blackjack">Блэкджек</button>
+          <button class="nav-tab" data-nav="crash">Краш</button>
+          <button class="nav-tab" data-nav="mines">Mines</button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="balance-pill" title="Виртуальные фишки">
+          <span class="chip-dot" aria-hidden="true">✦</span>
+          <span id="balance-value" class="mono">10 000</span>
+          <span class="currency-tag">NC</span>
+          <button id="open-cashier-btn" class="btn-refill" title="Пополнить виртуальный баланс">+</button>
+        </div>
+
+        <button id="open-stats-btn" class="icon-btn" title="Статистика и история">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18"/><path d="M7 16l4-4 4 3 5-7"/>
+          </svg>
+        </button>
+
+        <button id="sound-toggle-btn" class="icon-btn" title="Звуковые эффекты">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- LOBBY VIEW -->
+      <section id="view-lobby" class="view active">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="badge-neon">100% ОФФЛАЙН • ЛОКАЛЬНЫЙ СИМУЛЯТОР</span>
+            <h1>Добро пожаловать в <span class="gradient-text">NEON KASIK</span></h1>
+            <p>Открывается напрямую из HTML без серверов. Все фишки виртуальные, а прогресс и статистика автоматически сохраняются в вашем браузере.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-nav="slots">Играть в Слоты</button>
+              <button class="btn btn-secondary" data-nav="crash">Запустить Краш</button>
+              <button class="btn btn-ghost" id="lobby-bonus-btn">Получить бонус +2 500 NC</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-tile">
+              <span class="stat-label">Всего ставок</span>
+              <strong id="lobby-stat-bets" class="mono">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Побед</span>
+              <strong id="lobby-stat-wins" class="mono">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Рекордный выигрыш</span>
+              <strong id="lobby-stat-maxwin" class="mono accent-cyan">0 NC</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Профит</span>
+              <strong id="lobby-stat-profit" class="mono">0 NC</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Игровые залы</h2>
+          <span class="muted">Выберите режим для старта</span>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card" data-nav="slots">
+            <div class="game-card-art art-slots">
+              <div class="mini-reels"><span>777</span><span>💎</span><span>⚡</span></div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-title">
+                <h3>Cyber Slots 5x3</h3>
+                <span class="tag-rtp">10 линий</span>
+              </div>
+              <p>Неоновые барабаны, Wild-символы, Scatter-бонусы и автоспин до x150.</p>
+            </div>
+          </article>
+
+          <article class="game-card" data-nav="roulette">
+            <div class="game-card-art art-roulette">
+              <div class="mini-wheel"></div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-title">
+                <h3>Европейская Рулетка</h3>
+                <span class="tag-rtp">x36 макс</span>
+              </div>
+              <p>Интерактивный стол ставок, физика вращения колеса и шарика на Canvas.</p>
+            </div>
+          </article>
+
+          <article class="game-card" data-nav="blackjack">
+            <div class="game-card-art art-blackjack">
+              <div class="mini-cards"><span>A♠</span><span>K♦</span></div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-title">
+                <h3>Блэкджек 21</h3>
+                <span class="tag-rtp">3:2 BJ</span>
+              </div>
+              <p>Классическая партия против дилера: Взять, Стоп и Удвоение ставки.</p>
+            </div>
+          </article>
+
+          <article class="game-card" data-nav="crash">
+            <div class="game-card-art art-crash">
+              <div class="mini-curve">↗ 4.82x</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-title">
+                <h3>Neon Crash</h3>
+                <span class="tag-rtp">до ∞x</span>
+              </div>
+              <p>Успей забрать выигрыш до обвала графика. Поддерживает авто-кэшаут.</p>
+            </div>
+          </article>
+
+          <article class="game-card" data-nav="mines">
+            <div class="game-card-art art-mines">
+              <div class="mini-mines"><span>💎</span><span>💎</span><span>💣</span><span>💎</span></div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-title">
+                <h3>Cyber Mines 5x5</h3>
+                <span class="tag-rtp">до 24 мин</span>
+              </div>
+              <p>Открывай кристаллы, обходи мины и забирай умноженный банк в любой момент.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-head">
+          <h2>Последние ставки</h2>
+          <button class="btn-link" id="lobby-clear-history">Очистить</button>
+        </div>
+        <div class="panel table-panel">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Игра</th>
+                <th>Ставка</th>
+                <th>Результат</th>
+                <th>Выплата</th>
+                <th>Время</th>
+              </tr>
+            </thead>
+            <tbody id="lobby-history-body">
+              <tr><td colspan="5" class="empty-row">Пока нет сыгранных раундов</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLOTS VIEW -->
+      <section id="view-slots" class="view">
+        <div class="game-layout slots-layout">
+          <div class="panel game-stage">
+            <div class="stage-header">
+              <div>
+                <h2>Cyber Slots <span class="accent-cyan">5×3</span></h2>
+                <p class="muted">10 активных линий выплат • Wild заменяет любые символы кроме Scatter</p>
+              </div>
+              <button id="slots-paytable-btn" class="btn btn-ghost btn-sm">Таблица выплат</button>
+            </div>
+
+            <div class="slots-machine">
+              <div id="slots-reels" class="slots-reels" aria-live="polite"></div>
+              <div id="slots-banner" class="slots-banner hidden"></div>
+            </div>
+
+            <div class="slots-controls-bar">
+              <div class="bet-group">
+                <label>Ставка на спин</label>
+                <div class="bet-input-row">
+                  <button class="chip-btn" data-slots-mod="half">½</button>
+                  <input id="slots-bet" type="number" min="10" step="10" value="100" class="mono" />
+                  <button class="chip-btn" data-slots-mod="double">2×</button>
+                  <button class="chip-btn" data-slots-preset="50">50</button>
+                  <button class="chip-btn" data-slots-preset="250">250</button>
+                  <button class="chip-btn" data-slots-preset="1000">1K</button>
+                </div>
+              </div>
+
+              <div class="slots-action-btns">
+                <button id="slots-auto-btn" class="btn btn-secondary">Автоспин: Выкл</button>
+                <button id="slots-spin-btn" class="btn btn-primary btn-lg">КРУТИТЬ</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel game-sidebar">
+            <h3>Информация о спине</h3>
+            <div class="info-list">
+              <div class="info-row"><span>Последний выигрыш</span><strong id="slots-last-win" class="mono accent-emerald">0 NC</strong></div>
+              <div class="info-row"><span>Выигрышные линии</span><strong id="slots-win-lines" class="mono">—</strong></div>
+              <div class="info-row"><span>Подсказка</span><span class="muted">Пробел — быстрый спин</span></div>
+            </div>
+            <div id="slots-paytable-inline" class="paytable-mini"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ROULETTE VIEW -->
+      <section id="view-roulette" class="view">
+        <div class="game-layout roulette-layout">
+          <div class="panel roulette-wheel-panel">
+            <div class="stage-header">
+              <h2>Европейская Рулетка</h2>
+              <div id="roulette-result-badge" class="roulette-badge">—</div>
+            </div>
+            <div class="wheel-wrap">
+              <canvas id="roulette-canvas" width="380" height="380"></canvas>
+            </div>
+            <div class="roulette-recent" id="roulette-recent"></div>
+          </div>
+
+          <div class="panel roulette-board-panel">
+            <div class="roulette-top-controls">
+              <div class="chip-selector" id="roulette-chips">
+                <span class="muted">Фишка:</span>
+                <button class="casino-chip active" data-chip="10">10</button>
+                <button class="casino-chip" data-chip="50">50</button>
+                <button class="casino-chip" data-chip="100">100</button>
+                <button class="casino-chip" data-chip="500">500</button>
+                <button class="casino-chip" data-chip="1000">1K</button>
+              </div>
+              <div class="roulette-bet-summary">
+                <span>На столе: <strong id="roulette-total-bet" class="mono accent-cyan">0 NC</strong></span>
+              </div>
+            </div>
+
+            <div id="roulette-table" class="roulette-table"></div>
+
+            <div class="roulette-actions">
+              <button id="roulette-clear-btn" class="btn btn-ghost">Очистить стол</button>
+              <button id="roulette-rebet-btn" class="btn btn-secondary">Повторить</button>
+              <button id="roulette-double-btn" class="btn btn-secondary">Удвоить 2×</button>
+              <button id="roulette-spin-btn" class="btn btn-primary btn-lg">ЗАПУСТИТЬ ШАРИК</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLACKJACK VIEW -->
+      <section id="view-blackjack" class="view">
+        <div class="panel bj-stage">
+          <div class="stage-header">
+            <div>
+              <h2>Блэкджек <span class="accent-violet">21</span></h2>
+              <p class="muted">Дилер останавливается на 17 • Блэкджек платит 3:2</p>
+            </div>
+            <div id="bj-status-pill" class="status-pill">Сделайте ставку для начала</div>
+          </div>
+
+          <div class="bj-table">
+            <div class="bj-hand-zone">
+              <div class="hand-label">
+                <span>Дилер</span>
+                <span id="bj-dealer-score" class="score-badge mono">0</span>
+              </div>
+              <div id="bj-dealer-cards" class="cards-row"></div>
+            </div>
+
+            <div class="bj-divider">
+              <span>BLACKJACK PAYS 3 TO 2 • DEALER STANDS ON ALL 17</span>
+            </div>
+
+            <div class="bj-hand-zone">
+              <div class="hand-label">
+                <span>Ваша рука</span>
+                <span id="bj-player-score" class="score-badge mono">0</span>
+              </div>
+              <div id="bj-player-cards" class="cards-row"></div>
+            </div>
+          </div>
+
+          <div class="bj-controls">
+            <div class="bet-group" id="bj-bet-controls">
+              <label>Ставка</label>
+              <div class="bet-input-row">
+                <button class="chip-btn" data-bj-preset="50">50</button>
+                <button class="chip-btn" data-bj-preset="100">100</button>
+                <button class="chip-btn" data-bj-preset="500">500</button>
+                <input id="bj-bet" type="number" min="10" step="10" value="100" class="mono" />
+                <button class="chip-btn" data-bj-mod="double">2×</button>
+              </div>
+            </div>
+
+            <div class="bj-action-btns">
+              <button id="bj-deal-btn" class="btn btn-primary btn-lg">Раздать</button>
+              <button id="bj-hit-btn" class="btn btn-secondary hidden">Ещё (Hit)</button>
+              <button id="bj-stand-btn" class="btn btn-primary hidden">Хватит (Stand)</button>
+              <button id="bj-double-btn" class="btn btn-violet hidden">Удвоить (2×)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CRASH VIEW -->
+      <section id="view-crash" class="view">
+        <div class="game-layout crash-layout">
+          <aside class="panel game-sidebar">
+            <h3>Управление ставкой</h3>
+            <div class="bet-group">
+              <label>Сумма ставки (NC)</label>
+              <div class="bet-input-row">
+                <button class="chip-btn" data-crash-mod="half">½</button>
+                <input id="crash-bet" type="number" min="10" step="10" value="100" class="mono" />
+                <button class="chip-btn" data-crash-mod="double">2×</button>
+              </div>
+              <div class="preset-row">
+                <button class="chip-btn" data-crash-preset="50">50</button>
+                <button class="chip-btn" data-crash-preset="250">250</button>
+                <button class="chip-btn" data-crash-preset="500">500</button>
+                <button class="chip-btn" data-crash-preset="1000">1K</button>
+              </div>
+            </div>
+
+            <div class="bet-group">
+              <label>Авто-кэшаут (опционально)</label>
+              <div class="bet-input-row">
+                <input id="crash-autocash" type="number" min="1.10" step="0.10" placeholder="Напр. 2.00" class="mono" />
+                <button id="crash-clear-auto" class="chip-btn">Сброс</button>
+              </div>
+            </div>
+
+            <button id="crash-action-btn" class="btn btn-primary btn-lg btn-block">СТАРТ РАУНДА</button>
+
+            <div class="crash-info-box">
+              <div class="info-row"><span>Потенциальный выигрыш</span><strong id="crash-potential" class="mono accent-emerald">0 NC</strong></div>
+            </div>
+
+            <div>
+              <h4 class="subhead">История коэффициентов</h4>
+              <div id="crash-history-pills" class="crash-pills"></div>
+            </div>
+          </aside>
+
+          <div class="panel crash-stage">
+            <div class="crash-canvas-wrap">
+              <canvas id="crash-canvas" width="760" height="420"></canvas>
+              <div id="crash-multiplier-overlay" class="crash-overlay">
+                <div id="crash-mult-value" class="mono">1.00×</div>
+                <div id="crash-mult-status" class="crash-status">Готов к запуску</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINES VIEW -->
+      <section id="view-mines" class="view">
+        <div class="game-layout mines-layout">
+          <aside class="panel game-sidebar">
+            <h3>Настройки Mines</h3>
+            <div class="bet-group">
+              <label>Ставка (NC)</label>
+              <div class="bet-input-row">
+                <button class="chip-btn" data-mines-mod="half">½</button>
+                <input id="mines-bet" type="number" min="10" step="10" value="100" class="mono" />
+                <button class="chip-btn" data-mines-mod="double">2×</button>
+              </div>
+              <div class="preset-row">
+                <button class="chip-btn" data-mines-preset="50">50</button>
+                <button class="chip-btn" data-mines-preset="250">250</button>
+                <button class="chip-btn" data-mines-preset="500">500</button>
+                <button class="chip-btn" data-mines-preset="1000">1K</button>
+              </div>
+            </div>
+
+            <div class="bet-group">
+              <label>Количество мин: <strong id="mines-count-label" class="accent-pink mono">3</strong></label>
+              <input id="mines-count-range" type="range" min="1" max="24" value="3" />
+              <div class="preset-row">
+                <button class="chip-btn" data-mines-count="1">1</button>
+                <button class="chip-btn" data-mines-count="3">3</button>
+                <button class="chip-btn" data-mines-count="5">5</button>
+                <button class="chip-btn" data-mines-count="10">10</button>
+                <button class="chip-btn" data-mines-count="20">20</button>
+              </div>
+            </div>
+
+            <div class="info-list">
+              <div class="info-row"><span>Текущий множитель</span><strong id="mines-curr-mult" class="mono accent-cyan">1.00×</strong></div>
+              <div class="info-row"><span>Следующий шаг</span><strong id="mines-next-mult" class="mono accent-violet">—</strong></div>
+              <div class="info-row"><span>К выплате</span><strong id="mines-cashout-val" class="mono accent-emerald">0 NC</strong></div>
+            </div>
+
+            <button id="mines-action-btn" class="btn btn-primary btn-lg btn-block">НАЧАТЬ ИГРУ</button>
+            <button id="mines-random-btn" class="btn btn-secondary btn-block hidden">Случайная клетка</button>
+          </aside>
+
+          <div class="panel mines-stage">
+            <div id="mines-grid" class="mines-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Cashier / Refill Modal -->
+  <div id="modal-cashier" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cashier-title">
+    <div class="modal-backdrop" data-close-modal="modal-cashier"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="cashier-title">Виртуальная касса</h3>
+        <button class="modal-close" data-close-modal="modal-cashier">✕</button>
+      </div>
+      <p class="muted">Все средства в NEON KASIK — виртуальные демо-фишки (NC). Вы можете бесплатно пополнить баланс в любой момент.</p>
+      <div class="cashier-grid">
+        <button class="cashier-pack" data-refill="1000"><strong>+1 000 NC</strong><span>Быстрый добор</span></button>
+        <button class="cashier-pack" data-refill="5000"><strong>+5 000 NC</strong><span>Стандартный стек</span></button>
+        <button class="cashier-pack" data-refill="25000"><strong>+25 000 NC</strong><span>Хайроллер пак</span></button>
+        <button class="cashier-pack danger" id="reset-progress-btn"><strong>Сброс аккаунта</strong><span>Вернуть 10 000 NC и обнулить историю</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Modal -->
+  <div id="modal-stats" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="modal-backdrop" data-close-modal="modal-stats"></div>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="stats-title">Статистика игрока</h3>
+        <button class="modal-close" data-close-modal="modal-stats">✕</button>
+      </div>
+      <div id="stats-modal-content" class="stats-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Paytable Modal -->
+  <div id="modal-paytable" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="paytable-title">
+    <div class="modal-backdrop" data-close-modal="modal-paytable"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="paytable-title">Таблица выплат — Cyber Slots 5×3</h3>
+        <button class="modal-close" data-close-modal="modal-paytable">✕</button>
+      </div>
+      <div id="paytable-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (classic defer for 100% file:// compatibility) -->
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/games/slots.js"></script>
+  <script defer src="js/games/roulette.js"></script>
+  <script defer src="js/games/blackjack.js"></script>
+  <script defer src="js/games/crash.js"></script>
+  <script defer src="js/games/mines.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

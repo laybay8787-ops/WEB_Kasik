@@ -15,36 +15,34 @@
   <div class="app-shell">
     <!-- Top Header -->
     <header class="topbar">
-      <div class="topbar-left">
-        <button class="brand" data-nav="lobby" title="В лобби">
-          <span class="brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-              <polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" stroke="url(#brandGrad)" stroke-width="2.2" fill="rgba(0,240,255,0.08)"/>
-              <polygon points="16,7 23,16 16,25 9,16" fill="url(#brandGrad)"/>
-              <defs>
-                <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#00f0ff"/>
-                  <stop offset="50%" stop-color="#a855f7"/>
-                  <stop offset="100%" stop-color="#ec4899"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </span>
-          <span class="brand-text">
-            <strong>NEON KASIK</strong>
-            <small>OFFLINE DEMO</small>
-          </span>
-        </button>
+      <button class="brand" data-nav="lobby" title="В лобби">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" stroke="url(#brandGrad)" stroke-width="2.2" fill="rgba(0,240,255,0.08)"/>
+            <polygon points="16,7 23,16 16,25 9,16" fill="url(#brandGrad)"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f0ff"/>
+                <stop offset="50%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>NEON KASIK</strong>
+          <small>OFFLINE DEMO</small>
+        </span>
+      </button>
 
-        <nav class="nav-tabs" aria-label="Игры">
-          <button class="nav-tab active" data-nav="lobby">Лобби</button>
-          <button class="nav-tab" data-nav="slots">Слоты</button>
-          <button class="nav-tab" data-nav="roulette">Рулетка</button>
-          <button class="nav-tab" data-nav="blackjack">Блэкджек</button>
-          <button class="nav-tab" data-nav="crash">Краш</button>
-          <button class="nav-tab" data-nav="mines">Mines</button>
-        </nav>
-      </div>
+      <nav class="nav-tabs" aria-label="Игры">
+        <button class="nav-tab active" data-nav="lobby">Лобби</button>
+        <button class="nav-tab" data-nav="slots">Слоты</button>
+        <button class="nav-tab" data-nav="roulette">Рулетка</button>
+        <button class="nav-tab" data-nav="blackjack">Блэкджек</button>
+        <button class="nav-tab" data-nav="crash">Краш</button>
+        <button class="nav-tab" data-nav="mines">Mines</button>
+      </nav>
 
       <div class="topbar-right">
         <div class="balance-pill" title="Виртуальные фишки">
@@ -281,6 +279,7 @@
             </div>
 
             <div id="roulette-table" class="roulette-table"></div>
+            <div class="roulette-scroll-hint">↔ Листайте стол влево-вправо</div>
 
             <div class="roulette-actions">
               <button id="roulette-clear-btn" class="btn btn-ghost">Очистить стол</button>

@@ -133,24 +133,19 @@ svg {
   position: sticky;
   top: 0;
   z-index: 40;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "brand nav controls";
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 12px 20px;
   padding: 12px 24px;
   background: rgba(6, 9, 20, 0.84);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.topbar-left {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
 .brand {
+  grid-area: brand;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -184,6 +179,8 @@ svg {
 }
 
 .nav-tabs {
+  grid-area: nav;
+  justify-self: start;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -215,6 +212,8 @@ svg {
 }
 
 .topbar-right {
+  grid-area: controls;
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -671,6 +670,10 @@ svg {
   gap: 20px;
 }
 
+.game-layout > * {
+  min-width: 0;
+}
+
 .slots-layout { grid-template-columns: 1fr 310px; }
 .crash-layout { grid-template-columns: 320px 1fr; }
 .mines-layout { grid-template-columns: 320px 1fr; }
@@ -998,6 +1001,14 @@ svg {
   display: grid;
   gap: 6px;
   min-width: 595px;
+}
+
+.roulette-scroll-hint {
+  display: none;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: -6px 0 12px;
 }
 
 .r-grid-main {
@@ -1498,34 +1509,26 @@ input[type="range"] {
 /* Tablet & mobile header: brand + controls on row 1, scrollable nav on row 2 */
 @media (max-width: 900px) {
   .topbar {
-    display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "brand controls"
       "nav nav";
-    align-items: center;
     gap: 8px 10px;
     padding: 8px 14px;
     padding-top: max(8px, env(safe-area-inset-top));
   }
 
-  .topbar-left {
-    display: contents;
-  }
-
   .brand {
-    grid-area: brand;
     min-width: 0;
     padding: 2px;
   }
 
   .topbar-right {
-    grid-area: controls;
     gap: 6px;
   }
 
   .nav-tabs {
-    grid-area: nav;
+    justify-self: stretch;
     flex-wrap: nowrap;
     gap: 4px;
     overflow-x: auto;
@@ -1688,20 +1691,92 @@ input[type="range"] {
   }
 
   /* Roulette */
-  .casino-chip {
-    width: 40px;
-    height: 40px;
+  .roulette-wheel-panel {
+    padding: 14px 12px;
+  }
+
+  .roulette-wheel-panel .stage-header {
+    margin-bottom: 8px;
+  }
+
+  .wheel-wrap {
+    width: 100%;
+    margin: 2px 0 12px;
+  }
+
+  #roulette-canvas {
+    display: block;
+    width: min(100%, 310px);
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .roulette-badge {
+    min-width: 44px;
+    padding: 4px 10px;
+    font-size: 0.9rem;
+  }
+
+  .roulette-recent {
+    gap: 5px;
+  }
+
+  .r-pill {
+    width: 27px;
+    height: 27px;
     font-size: 0.72rem;
   }
 
+  .roulette-board-panel {
+    padding: 14px 12px;
+  }
+
   .roulette-top-controls {
+    flex-direction: column;
+    align-items: stretch;
     gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .chip-selector {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .casino-chip {
+    width: 38px;
+    height: 38px;
+    font-size: 0.7rem;
+    border-width: 2px;
+  }
+
+  .roulette-bet-summary {
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 0.86rem;
+    border-radius: 10px;
+    background: rgba(6, 10, 22, 0.65);
+    border: 1px solid var(--border-subtle);
   }
 
   .roulette-table {
-    margin-left: -4px;
-    margin-right: -4px;
-    padding: 0 4px 6px;
+    margin: 0 -4px 12px;
+    padding: 0 4px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 240, 255, 0.35) transparent;
+  }
+
+  .roulette-table::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .roulette-table::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.35);
+    border-radius: 999px;
+  }
+
+  .roulette-scroll-hint {
+    display: block;
   }
 
   .roulette-table-inner {
@@ -1734,20 +1809,16 @@ input[type="range"] {
   }
 
   .roulette-actions {
-    justify-content: stretch;
+    justify-content: center;
     gap: 8px;
   }
 
   .roulette-actions .btn {
-    flex: 1 1 40%;
+    flex: 1 1 auto;
   }
 
   .roulette-actions .btn-primary {
     flex-basis: 100%;
-  }
-
-  #roulette-canvas {
-    width: 100%;
   }
 
   /* Blackjack */
